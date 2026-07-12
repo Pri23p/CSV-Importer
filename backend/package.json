@@ -1,6 +1,9 @@
 {
   "name": "growesy-backend",
   "version": "1.0.0",
+  "engines": {
+    "node": ">=22.5.0"
+  },
   "description": "GrowEasy CRM AI-Powered CSV Importer Backend",
   "main": "server.js",
   "type": "module",

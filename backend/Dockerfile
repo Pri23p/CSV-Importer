@@ -1,12 +1,12 @@
 # Stage 1: Install production dependencies
-FROM node:20-alpine AS builder
+FROM node:22-alpine AS builder
 WORKDIR /app
 COPY package*.json ./
 # Install production modules + tsx & typescript for TS execution
 RUN npm ci --only=production && npm install -g tsx typescript
 
 # Stage 2: Production runtime image
-FROM node:20-alpine
+FROM node:22-alpine
 WORKDIR /app
 COPY --from=builder /usr/local/lib/node_modules /usr/local/lib/node_modules
 COPY --from=builder /usr/local/bin /usr/local/bin
