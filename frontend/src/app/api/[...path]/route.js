@@ -45,6 +45,7 @@ async function handleProxy(req, params) {
 
     const resHeaders = new Headers(response.headers);
     resHeaders.delete('content-encoding'); // Prevent double compression bugs
+    resHeaders.delete('content-length'); // Let Next.js recalculate length for decompressed body
     
     return new NextResponse(response.body, {
       status: response.status,
