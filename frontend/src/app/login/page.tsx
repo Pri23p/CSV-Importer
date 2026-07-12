@@ -23,9 +23,8 @@ export default function Login() {
     setIsLoading(true);
     setErrorMsg(null);
 
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
     try {
-      const response = await fetch(`${apiBase}/api/auth/login`, {
+      const response = await fetch('/api/auth/login', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
