@@ -1,0 +1,38 @@
+{
+  "name": "growesy-backend",
+  "version": "1.0.0",
+  "description": "GrowEasy CRM AI-Powered CSV Importer Backend",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "tsx server.ts",
+    "dev": "tsx --watch server.ts",
+    "test": "tsx --test test/ai.service.test.ts && tsx test_ai.ts",
+    "test:unit": "tsx --test test/ai.service.test.ts",
+    "test:messy": "tsx test_messy_mapping.ts"
+  },
+  "dependencies": {
+    "@google/genai": "latest",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^8.5.2",
+    "groq-sdk": "latest",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^1.4.5-lts.1",
+    "openai": "^4.52.7",
+    "papaparse": "^5.4.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/multer": "^2.2.0",
+    "@types/node": "^26.1.1",
+    "@types/papaparse": "^5.5.2",
+    "nodemon": "^3.1.4",
+    "tsx": "^4.23.0",
+    "typescript": "^7.0.2"
+  }
+}
