@@ -57,8 +57,9 @@ export default function UploadZone({ onUploadSuccess, onError }) {
     formData.append('file', file);
 
     const activeToken = localStorage.getItem('groweasy_crm_token');
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
     try {
-      const response = await fetch('http://localhost:5000/api/upload', {
+      const response = await fetch(`${apiBase}/api/upload`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${activeToken || ''}`

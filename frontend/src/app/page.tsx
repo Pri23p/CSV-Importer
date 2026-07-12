@@ -97,8 +97,9 @@ export default function Home() {
     const activeToken = localStorage.getItem('groweasy_crm_token');
     if (!activeToken) return;
 
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
     try {
-      const response = await fetch('http://localhost:5000/api/leads', {
+      const response = await fetch(`${apiBase}/api/leads`, {
         headers: {
           'Authorization': `Bearer ${activeToken}`
         }
@@ -176,8 +177,9 @@ export default function Home() {
       total: parsedData.rows.length
     });
 
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
     try {
-      const response = await fetch('http://localhost:5000/api/confirm', {
+      const response = await fetch(`${apiBase}/api/confirm`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -257,9 +259,10 @@ export default function Home() {
     const activeToken = localStorage.getItem('groweasy_crm_token');
     if (!activeToken) return;
 
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
     if (confirm('Are you sure you want to clear the CRM database?')) {
       try {
-        const response = await fetch('http://localhost:5000/api/leads/clear', {
+        const response = await fetch(`${apiBase}/api/leads/clear`, {
           method: 'POST',
           headers: {
             'Authorization': `Bearer ${activeToken}`
