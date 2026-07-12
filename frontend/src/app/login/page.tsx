@@ -33,8 +33,14 @@ export default function Login() {
       });
 
       if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || 'Invalid credentials.');
+        let errorMsg = 'Invalid credentials.';
+        try {
+          const errorData = await response.json();
+          errorMsg = errorData.error || errorMsg;
+        } catch {
+          errorMsg = `Server Error: ${response.statusText || 'Internal Server Error'} (${response.status})`;
+        }
+        throw new Error(errorMsg);
       }
 
       const data = await response.json();

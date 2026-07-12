@@ -67,8 +67,14 @@ export default function UploadZone({ onUploadSuccess, onError }) {
       });
 
       if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || 'Failed to upload and parse CSV.');
+        let errorMsg = 'Failed to upload and parse CSV.';
+        try {
+          const errorData = await response.json();
+          errorMsg = errorData.error || errorMsg;
+        } catch {
+          errorMsg = `Server Error: ${response.statusText || 'Internal Server Error'} (${response.status})`;
+        }
+        throw new Error(errorMsg);
       }
 
       const result = await response.json();
